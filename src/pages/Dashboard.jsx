@@ -44,7 +44,9 @@ export default function Dashboard() {
         {top5.length === 0 ? (
           <p className="py-8 text-center text-sm text-slate-500">No active campaigns yet.</p>
         ) : (
-          <ResponsiveContainer width="100%" height={320}>
+          <div className="overflow-x-auto">
+            <div className="min-w-[480px]">
+              <ResponsiveContainer width="100%" height={320}>
             <BarChart
               data={top5}
               layout="vertical"
@@ -79,7 +81,9 @@ export default function Dashboard() {
                 />
               </Bar>
             </BarChart>
-          </ResponsiveContainer>
+              </ResponsiveContainer>
+            </div>
+          </div>
         )}
       </div>
     </>
