@@ -1,5 +1,7 @@
 # AdTech Campaign Manager
 
+**Live demo:** https://adtech-campaign-manager-nu.vercel.app
+
 Frontend-only React app for managing simulated ad campaigns. No backend — campaigns
 and the session (a simulated base64 JWT) persist in `localStorage`. Built with Vite,
 React Router v6, Context API + `useReducer`, custom hooks, Tailwind CSS v4, and Recharts.
