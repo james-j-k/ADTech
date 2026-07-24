@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useValidatedForm } from '../hooks/useValidatedForm';
-import { ROLES } from '../utils/roles';
 import {
   btnPrimary,
   labelCls,
   fieldErrorCls,
   formErrorCls,
-  inputCls,
   linkCls,
 } from '../utils/ui';
 
@@ -17,7 +15,6 @@ const INITIAL_FORM = {
   email: '',
   password: '',
   confirm: '',
-  role: 'user',
 };
 
 function validate(form) {
@@ -60,7 +57,7 @@ export default function Signup() {
       username: form.username,
       email: form.email,
       password: form.password,
-      role: form.role,
+      role: 'user',
     });
     if (error) {
       setFormError(error);
@@ -135,25 +132,7 @@ export default function Signup() {
         {showError('confirm') && <div className={fieldErrorCls}>{errors.confirm}</div>}
       </div>
 
-      <div className="mb-5">
-        <label htmlFor="role" className={labelCls}>
-          Role (for the RBAC demo)
-        </label>
-        <select
-          id="role"
-          className={inputCls}
-          value={form.role}
-          onChange={(e) => onField('role', e.target.value)}
-        >
-          {ROLES.map((r) => (
-            <option key={r} value={r}>
-              {r}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <button type="submit" className={`${btnPrimary} w-full`}>
+      <button type="submit" className={`${btnPrimary} mt-1 w-full`}>
         Create account
       </button>
 
