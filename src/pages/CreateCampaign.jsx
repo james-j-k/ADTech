@@ -15,6 +15,7 @@ import {
 
 const PLATFORMS = ['Google Search', 'Facebook', 'Instagram'];
 const AGE_GROUPS = ['18-24', '25-34', '35+'];
+const MAX_BUDGET = 1000000;
 
 const INITIAL_FORM = {
   name: '',
@@ -34,6 +35,8 @@ function validate(form) {
     errors.budget = 'Budget is required.';
   } else if (Number.isNaN(Number(form.budget)) || Number(form.budget) <= 0) {
     errors.budget = 'Budget must be a number greater than 0.';
+  } else if (Number(form.budget) > MAX_BUDGET) {
+    errors.budget = `Budget cannot exceed $${MAX_BUDGET.toLocaleString()}.`;
   }
   if (!form.bannerImage) errors.bannerImage = 'Pick a banner image before submitting.';
   return errors;
@@ -136,12 +139,19 @@ export default function CreateCampaign() {
             id="budget"
             type="number"
             min="1"
+            max={MAX_BUDGET}
             className={fieldCls('budget')}
             value={form.budget}
             onChange={(e) => setField('budget', e.target.value)}
             placeholder="e.g. 10000"
           />
-          {showError('budget') && <div className={fieldErrorCls}>{errors.budget}</div>}
+          {showError('budget') ? (
+            <div className={fieldErrorCls}>{errors.budget}</div>
+          ) : (
+            <div className="mt-1 text-xs text-slate-400">
+              Maximum ${MAX_BUDGET.toLocaleString()}
+            </div>
+          )}
         </div>
 
         <div className="mb-4">
